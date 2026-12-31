@@ -1,0 +1,83 @@
+/* Colors: night = page, hide = leather strips, thread = stitching, glow = buttons, dusk = orange band */
+:root{--night:#2c1308;--hide:#7a3d1b;--thread:#f3c88f;--cream:#fff1dc;--glow:#ffd9a3;--dusk:#f0a45a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--night);color:var(--cream);font:18px/1.55 "Libre Franklin",Arial,sans-serif}
+h1,h2,h3{margin:0;font-family:Besley,Georgia,serif;font-weight:800;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,46px)}
+h3{font-size:26px}
+p{margin:0}
+img{display:block;width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(20px,5vw,64px)}
+.pad{padding-block:clamp(56px,7vw,84px)}
+
+/* Top of every page */
+.hero{position:relative;overflow:hidden;background:#3d3440;color:#fff}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,22,.72) 0%,rgba(20,14,22,.45) 45%,rgba(20,14,22,0) 66%,rgba(44,19,8,0) 82%,#2c1308 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:18px}
+.home{min-height:900px}
+.short{min-height:460px}
+.short>img{object-position:50% 52%}
+.short::after{background:linear-gradient(180deg,rgba(20,14,22,.72) 0%,rgba(20,14,22,.5) 60%,rgba(44,19,8,.35) 80%,#2c1308 100%)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px}
+.top b{font:800 22px/1.2 Besley,Georgia,serif}
+.top b a{text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:0 26px}
+.top nav a{padding:12px 0;font-weight:600;text-decoration:none;border-bottom:3px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-color:var(--glow)}
+.say{text-align:center;padding-top:48px}
+.say h1{font-size:clamp(42px,6.6vw,88px);line-height:1;max-width:11em;margin-inline:auto}
+.short .say h1{font-size:clamp(38px,5.4vw,68px)}
+.say p{margin:22px auto 0;font-size:22px;max-width:30em}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:32px}
+.btn{display:inline-block;padding:17px 28px;border-radius:8px;font-weight:600;font-size:19px;text-decoration:none;background:var(--glow);color:var(--night);border:2px solid var(--glow)}
+.btn:hover{background:#fff;border-color:#fff}
+.btn.quiet{background:rgba(44,19,8,.72);color:#fff}
+.btn.quiet:hover{background:var(--night);border-color:#fff}
+
+/* Stitched leather */
+.leather{background:var(--hide);border-radius:18px;padding:10px}
+.leather>div{border:2px dashed var(--thread);border-radius:10px;padding:10px}
+.strip{position:relative;z-index:2;margin-top:-150px}
+.strip .leather{box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.strip .leather>div{border-width:3px;padding:clamp(20px,3vw,34px);display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center}
+.strip h2{font-size:32px;margin-bottom:6px}
+.strip .ask{flex:1 1 280px}
+.times{flex:2 1 460px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.times li{background:var(--glow);color:var(--night);border-radius:8px;padding:16px 10px;text-align:center;line-height:1.35}
+.times strong{display:block}
+
+/* Photos */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:32px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
+.row img{aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.row.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.cap{margin:12px 6px 4px;font-weight:600}
+.saddle+.saddle{margin-top:72px}
+.saddle h2{font-size:clamp(27px,3.2vw,36px);margin-bottom:22px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px;align-items:center}
+.pair h2{margin:0}
+.pair img{aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+
+/* How it works, and the closing band */
+.dusk{background:var(--dusk);color:var(--night)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 44px;margin-top:28px}
+.steps h3{margin-bottom:8px}
+.close{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px 40px}
+.dusk .btn{background:var(--night);color:#fff;border-color:var(--night)}
+.dusk .btn:hover{background:#4a2413}
+
+/* Maker page. .blank marks a spot that still needs filling in */
+.maker{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,68px);align-items:start}
+.blank{border:2px dashed var(--thread);border-radius:10px;padding:24px;background:rgba(255,217,163,.09)}
+.portrait{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;background:#c98a50;color:var(--night);border:0;border-radius:4px}
+.story{display:grid;gap:22px}
+.bench{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bench img{height:clamp(240px,30vw,370px);object-fit:cover;border-radius:4px}
+footer .wrap{padding-block:28px;font-size:16px}
+@media(max-width:760px){.maker,.bench{grid-template-columns:minmax(0,1fr)}.say{padding-top:28px}.say p{font-size:19px}.choices .btn{width:100%}.home{min-height:0;padding-bottom:300px}}
+@media(max-width:760px){.saddle .row,.saddle.pair{grid-template-columns:1fr 1fr;gap:12px}.saddle.pair h2{grid-column:1/-1}.saddle .leather,.saddle .leather>div{padding:6px}.saddle+.saddle{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
